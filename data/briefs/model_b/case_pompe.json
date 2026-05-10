@@ -1,0 +1,188 @@
+{
+  "_case_id": "case_pompe",
+  "brief_id": "brief-case_pompe-b",
+  "parcel": {
+    "parcel_ref": "75116-000-AK-0042",
+    "address": "12 Rue de la Pompe, 75116 Paris",
+    "insee_code": "75116",
+    "surface_m2": 487,
+    "frontage_m": 14.2,
+    "depth_m": 34.3,
+    "centroid_lat": 48.8642,
+    "centroid_lon": 2.2811,
+    "plu_zone": "UG",
+    "secteur_sauvegarde": true
+  },
+  "buildable_sdp_m2": 784,
+  "buildable_units": 14,
+  "estimated_irr_pct": 15.6,
+  "irr_sigma_pct": 2.1,
+  "land_cost_ceiling_eur": 5546000,
+  "summary_paragraphs": [
+    "La parcelle 75116-000-AK-0042 (487 m²) en zone UG permet une SDP buildable d'environ 784 m².",
+    "Les transactions DVF dans le secteur affichent une médiane neuve de 14800 €/m² avec une tension locative INSEE forte.",
+    "L'IRR cible se positionne autour de 15.6% à 36 mois pour 14 logements."
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "section": "site",
+      "text": "La parcelle 75116-000-AK-0042 fait 487 m² en zone UG.",
+      "supporting_fact_ids": [
+        "site.parcel_ref",
+        "site.surface",
+        "site.plu_zone"
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "section": "site",
+      "text": "La SDP buildable est de l'ordre de 784 m².",
+      "supporting_fact_ids": [
+        "zoning.height_max",
+        "zoning.footprint_max"
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "section": "market",
+      "text": "Le prix médian au m² neuf est de 14800 €.",
+      "supporting_fact_ids": [
+        "market.price_m2_new"
+      ]
+    },
+    {
+      "claim_id": "c4",
+      "section": "market",
+      "text": "La tension locative INSEE est forte (3.8/5).",
+      "supporting_fact_ids": [
+        "market.tension_index"
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "section": "investment",
+      "text": "L'IRR estimé approche 15.6% à 36 mois.",
+      "supporting_fact_ids": [
+        "synthesis.irr_horizon_36mo"
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "section": "investment",
+      "text": "Le délai de vente médian est de 42 jours.",
+      "supporting_fact_ids": [
+        "market.dom_estimate"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "severity": "warn",
+      "message": "Secteur sauvegardé — avis ABF requis (+90 jours sur planning).",
+      "supporting_fact_ids": [
+        "site.secteur_sauvegarde"
+      ]
+    },
+    {
+      "severity": "ok",
+      "message": "Tension locative forte (3.8/5) — sortie locative crédible.",
+      "supporting_fact_ids": [
+        "market.tension_index"
+      ]
+    }
+  ],
+  "supporting_facts": [
+    {
+      "fact_id": "site.parcel_ref",
+      "name": "Parcel reference",
+      "value": "75116-00-AK-0042",
+      "source": "cadastre",
+      "source_ref": "IGN · Cadastre.gouv.fr",
+      "source_quote": "Référence cadastrale: 75116-000-AK-0042",
+      "confidence": 0.998,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "site.surface",
+      "name": "Parcel surface",
+      "value": "487 m²",
+      "numeric_value": 487,
+      "unit": "m²",
+      "source": "cadastre",
+      "source_ref": "IGN · Cadastre.gouv.fr",
+      "confidence": 0.998,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "site.plu_zone",
+      "name": "PLU zone",
+      "value": "UG",
+      "source": "cadastre",
+      "source_ref": "PLU Paris · zonage",
+      "confidence": 0.99,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "zoning.height_max",
+      "name": "Hauteur max façade",
+      "value": "18 m",
+      "numeric_value": 18,
+      "unit": "m",
+      "source": "plu",
+      "source_ref": "PLU UG · Art. 10.1",
+      "source_quote": "Hauteur maximale fixée à 18 mètres.",
+      "confidence": 0.94,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "zoning.footprint_max",
+      "name": "Emprise au sol max",
+      "value": "60 %",
+      "numeric_value": 60,
+      "unit": "%",
+      "source": "plu",
+      "source_ref": "PLU UG · Art. 9",
+      "confidence": 0.94,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "market.price_m2_new",
+      "name": "Prix m² neuf médian",
+      "value": "14800 €/m²",
+      "numeric_value": 14800,
+      "unit": "€/m²",
+      "source": "dvf",
+      "source_ref": "DVF · 75116 · 12 mois",
+      "confidence": 0.96,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "market.tension_index",
+      "name": "Tension locative",
+      "value": "3.8 / 5",
+      "numeric_value": 3.8,
+      "unit": "/5",
+      "source": "insee",
+      "source_ref": "INSEE · indice tension locative 2026Q1",
+      "confidence": 0.92,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "site.secteur_sauvegarde",
+      "name": "Secteur sauvegardé",
+      "value": "OUI",
+      "source": "cadastre",
+      "source_ref": "PLU Paris · secteurs sauvegardés",
+      "confidence": 0.95,
+      "severity": "warn"
+    }
+  ],
+  "version": 1,
+  "parent_brief_id": null,
+  "generated_at": "2026-05-10T11:00:00",
+  "generation_latency_s": 8.4,
+  "llm_model": "claude-haiku-4-5",
+  "input_tokens": 2800,
+  "output_tokens": 1400
+}

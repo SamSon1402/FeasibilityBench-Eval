@@ -1,0 +1,172 @@
+{
+  "_case_id": "case_lecourbe",
+  "brief_id": "brief-case_lecourbe-b",
+  "parcel": {
+    "parcel_ref": "75015-022-CD-0204",
+    "address": "8 Rue Lecourbe, 75015 Paris",
+    "insee_code": "75015",
+    "surface_m2": 351,
+    "frontage_m": 12.0,
+    "depth_m": 29.3,
+    "centroid_lat": 48.8479,
+    "centroid_lon": 2.3066,
+    "plu_zone": "UG",
+    "secteur_sauvegarde": false
+  },
+  "buildable_sdp_m2": 1232,
+  "buildable_units": 20,
+  "estimated_irr_pct": 12.6,
+  "irr_sigma_pct": 2.1,
+  "land_cost_ceiling_eur": 4130000,
+  "summary_paragraphs": [
+    "La parcelle 75015-022-CD-0204 (351 m²) en zone UG permet une SDP buildable d'environ 1232 m².",
+    "Les transactions DVF dans le secteur affichent une médiane neuve de 12100 €/m² avec une tension locative INSEE forte.",
+    "L'IRR cible se positionne autour de 12.6% à 36 mois pour 20 logements."
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "section": "site",
+      "text": "La parcelle 75015-022-CD-0204 fait 351 m² en zone UG.",
+      "supporting_fact_ids": [
+        "site.parcel_ref",
+        "site.surface",
+        "site.plu_zone"
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "section": "site",
+      "text": "La SDP buildable est de l'ordre de 1232 m².",
+      "supporting_fact_ids": [
+        "zoning.height_max",
+        "zoning.footprint_max"
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "section": "market",
+      "text": "Le prix médian au m² neuf est de 12100 €.",
+      "supporting_fact_ids": [
+        "market.price_m2_new"
+      ]
+    },
+    {
+      "claim_id": "c4",
+      "section": "market",
+      "text": "La tension locative INSEE est forte (3.8/5).",
+      "supporting_fact_ids": [
+        "market.tension_index"
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "section": "investment",
+      "text": "L'IRR estimé approche 12.6% à 36 mois.",
+      "supporting_fact_ids": [
+        "synthesis.irr_horizon_36mo"
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "section": "investment",
+      "text": "Le délai de vente médian est de 42 jours.",
+      "supporting_fact_ids": [
+        "market.dom_estimate"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "severity": "ok",
+      "message": "Tension locative forte (3.8/5) — sortie locative crédible.",
+      "supporting_fact_ids": [
+        "market.tension_index"
+      ]
+    }
+  ],
+  "supporting_facts": [
+    {
+      "fact_id": "site.parcel_ref",
+      "name": "Parcel reference",
+      "value": "75015-22-CD-0204",
+      "source": "cadastre",
+      "source_ref": "IGN · Cadastre.gouv.fr",
+      "source_quote": "Référence cadastrale: 75015-022-CD-0204",
+      "confidence": 0.998,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "site.surface",
+      "name": "Parcel surface",
+      "value": "351 m²",
+      "numeric_value": 351,
+      "unit": "m²",
+      "source": "cadastre",
+      "source_ref": "IGN · Cadastre.gouv.fr",
+      "confidence": 0.998,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "site.plu_zone",
+      "name": "PLU zone",
+      "value": "UG",
+      "source": "cadastre",
+      "source_ref": "PLU Paris · zonage",
+      "confidence": 0.99,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "zoning.height_max",
+      "name": "Hauteur max façade",
+      "value": "18 m",
+      "numeric_value": 18,
+      "unit": "m",
+      "source": "plu",
+      "source_ref": "PLU UG · Art. 10.1",
+      "source_quote": "Hauteur maximale fixée à 18 mètres.",
+      "confidence": 0.94,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "zoning.footprint_max",
+      "name": "Emprise au sol max",
+      "value": "60 %",
+      "numeric_value": 60,
+      "unit": "%",
+      "source": "plu",
+      "source_ref": "PLU UG · Art. 9",
+      "confidence": 0.94,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "market.price_m2_new",
+      "name": "Prix m² neuf médian",
+      "value": "12100 €/m²",
+      "numeric_value": 12100,
+      "unit": "€/m²",
+      "source": "dvf",
+      "source_ref": "DVF · 75015 · 12 mois",
+      "confidence": 0.96,
+      "severity": "ok"
+    },
+    {
+      "fact_id": "market.tension_index",
+      "name": "Tension locative",
+      "value": "3.8 / 5",
+      "numeric_value": 3.8,
+      "unit": "/5",
+      "source": "insee",
+      "source_ref": "INSEE · indice tension locative 2026Q1",
+      "confidence": 0.92,
+      "severity": "ok"
+    }
+  ],
+  "version": 1,
+  "parent_brief_id": null,
+  "generated_at": "2026-05-10T11:00:00",
+  "generation_latency_s": 8.4,
+  "llm_model": "claude-haiku-4-5",
+  "input_tokens": 2800,
+  "output_tokens": 1400
+}

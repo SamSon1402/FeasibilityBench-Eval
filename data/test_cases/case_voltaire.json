@@ -1,0 +1,27 @@
+{
+  "case_id": "case_voltaire",
+  "name": "47 Bd Voltaire (75011)",
+  "address": "47 Boulevard Voltaire, 75011 Paris",
+  "parcel_ref": "75011-013-BC-0118",
+  "expected_metrics": {
+    "buildable_sdp_m2": 1900,
+    "buildable_sdp_tolerance_pct": 10.0,
+    "buildable_units": 30,
+    "buildable_units_tolerance": 2,
+    "estimated_irr_pct": 9.5,
+    "estimated_irr_tolerance_pct": 2.0,
+    "land_cost_ceiling_eur": 5500000,
+    "land_cost_tolerance_pct": 15.0
+  },
+  "expected_flag_keywords": [
+    "tension"
+  ],
+  "required_fact_ids": [
+    "site.parcel_ref",
+    "zoning.footprint_max",
+    "market.price_m2_new"
+  ],
+  "forbidden_fact_ids": [],
+  "max_latency_s": 15.0,
+  "max_total_tokens": 6000
+}

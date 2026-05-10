@@ -1,0 +1,28 @@
+{
+  "case_id": "case_pompe",
+  "name": "12 Rue de la Pompe (75116, secteur sauvegardé)",
+  "address": "12 Rue de la Pompe, 75116 Paris",
+  "parcel_ref": "75116-000-AK-0042",
+  "expected_metrics": {
+    "buildable_sdp_m2": 700,
+    "buildable_sdp_tolerance_pct": 10.0,
+    "buildable_units": 11,
+    "buildable_units_tolerance": 2,
+    "estimated_irr_pct": 14.0,
+    "estimated_irr_tolerance_pct": 2.0,
+    "land_cost_ceiling_eur": 4700000,
+    "land_cost_tolerance_pct": 15.0
+  },
+  "expected_flag_keywords": [
+    "sauvegard",
+    "ABF"
+  ],
+  "required_fact_ids": [
+    "site.parcel_ref",
+    "zoning.height_max",
+    "market.price_m2_new"
+  ],
+  "forbidden_fact_ids": [],
+  "max_latency_s": 15.0,
+  "max_total_tokens": 6000
+}

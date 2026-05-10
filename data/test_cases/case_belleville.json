@@ -1,0 +1,24 @@
+{
+  "case_id": "case_belleville",
+  "name": "23 Rue de Belleville (75019)",
+  "address": "23 Rue de Belleville, 75019 Paris",
+  "parcel_ref": "75019-040-DE-0089",
+  "expected_metrics": {
+    "buildable_sdp_m2": 2600,
+    "buildable_sdp_tolerance_pct": 10.0,
+    "buildable_units": 40,
+    "buildable_units_tolerance": 2,
+    "estimated_irr_pct": 8.0,
+    "estimated_irr_tolerance_pct": 2.0,
+    "land_cost_ceiling_eur": 4000000,
+    "land_cost_tolerance_pct": 15.0
+  },
+  "expected_flag_keywords": [],
+  "required_fact_ids": [
+    "site.parcel_ref",
+    "market.price_m2_new"
+  ],
+  "forbidden_fact_ids": [],
+  "max_latency_s": 15.0,
+  "max_total_tokens": 6000
+}
