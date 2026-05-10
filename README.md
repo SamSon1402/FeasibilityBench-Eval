@@ -1,146 +1,145 @@
 # FeasibilityBench-Eval
 
-> Multi-axis eval harness for LLM-generated feasibility briefs.
-
-A standalone Python eval framework that scores briefs produced by an upstream
-multi-agent pipeline (see [PLU-FeasibilityAgent](../plu_feasibility_agent))
-across **7 independent axes**, supports A/B model comparison, and persists every
-run for trend analysis.
-
-Designed as the third of three reference systems for [Davis](https://www.eu-startups.com/2026/05/french-ai-real-estate-startup-davis-raises-e4-6-million-and-unveils-gaudi-1-for-automated-architectural-generation/).
+**The test bench that catches AI regressions before they reach customers.**
 
 ---
 
-## What it does
+## The problem
 
-```
-TestCase + Brief
-       ↓
-  ┌─────────────────────────────────────────┐
-  │  7 judges run in parallel (asyncio)     │
-  │  ─────────────────────────────────────  │
-  │  · provenance      coverage of claims   │
-  │  · numeric         metric distance      │
-  │  · reasoning       coherence checks     │
-  │  · format          schema conformance   │
-  │  · hallucination   citation validity    │
-  │  · latency         runtime budget       │
-  │  · cost            token budget         │
-  └─────────────────────────────────────────┘
-       ↓
-  EvalRun: per-axis scores + weighted overall + verdict
-       ↓
-  Aggregated benchmark report + A/B comparison
-```
+You upgrade the AI model. Or change a prompt. Or swap an agent.
 
-For every (test_case, brief) pair, all judges run concurrently and emit a
-0-1 score plus reasoning. The reporter aggregates these into a benchmark
-matrix you can render as a heatmap, export as CSV, or POST to the API.
+Did the brief get **better**? Or did it just get **faster** but less accurate?
+
+The honest answer is usually *"we don't know"* — so you ship and hope.
+
+That's fine until a developer relies on a brief, makes a €5M decision, and the IRR was off by 3 points because the new model rounded numbers differently.
+
+**You need a way to measure "did this change break anything?"** before customers find out.
 
 ---
 
-## The 7 axes
+## What this does
 
-| Axis | What it measures | Default weight | Default threshold |
-|---|---|---|---|
-| **provenance** | fraction of claims grounded in ≥1 valid fact | 0.20 | 0.95 |
-| **numeric** | mean relative error of headline metrics vs ground truth | 0.20 | 0.85 |
-| **reasoning** | rule-based coherence checks (paragraphs, entities, structure) | 0.15 | 0.80 |
-| **format** | schema conformance, plausible value ranges | 0.10 | 1.00 |
-| **hallucination** | every cited fact_id exists in supporting_facts | 0.20 | 1.00 |
-| **latency** | runtime under per-case budget | 0.075 | 0.90 |
-| **cost** | tokens under per-case budget | 0.075 | 0.90 |
+<img width="1328" height="915" alt="image" src="https://github.com/user-attachments/assets/3e477f1f-bbd7-4e12-91a6-97aa2da62595" />
 
-Weights, thresholds, and individual judges are all swappable via config.
+
+Takes a set of known parcels with known correct answers. Runs them through whichever AI version you want to test. **Scores each output across 7 dimensions.** Tells you if you got better or worse.
+
+Then runs the same test on a different model and shows you the difference, dimension by dimension.
 
 ---
 
-## Project structure
+## The 7 dimensions
 
-```
-feasibility_bench_eval/
-├── src/feasibility_bench/
-│   ├── models.py            # TestCase, EvalRun, JudgementResult, BenchmarkReport
-│   ├── judges/              # 7 axis-specific judges, all Protocol-based
-│   ├── runner.py            # EvalRunner — async parallel judge execution
-│   ├── reporter.py          # Aggregation + heatmap rendering
-│   ├── ab_compare.py        # A/B model comparison with per-axis deltas
-│   ├── storage/             # Async SQLAlchemy 2.0 — runs persist for trend analysis
-│   ├── api/main.py          # FastAPI: /eval /compare /reports
-│   └── cli.py               # Typer CLI
-├── tests/                   # 24 tests
-├── data/
-│   ├── test_cases/          # 4 golden test cases (Paris parcels)
-│   └── briefs/              # 8 sample briefs (4 cases × 2 models)
-└── examples/
-    ├── run_eval.py          # Eval one model across all cases
-    ├── compare_models.py    # A/B compare model_A vs model_B
-    └── show_heatmap.py      # Render a colored heatmap to terminal
-```
+For every (parcel, AI brief) pair, seven judges run in parallel:
+
+| Judge | What it checks |
+|---|---|
+| **Provenance** | Are claims actually backed by sources in the brief? |
+| **Numeric** | Are SDP, IRR, units, and land cost within tolerance of expected values? |
+| **Reasoning** | Does the narrative make sense? Are all sections covered? |
+| **Format** | Is the structure correct? Are values in plausible ranges? |
+| **Hallucination** | Does the brief cite any documents that don't exist? |
+| **Latency** | Did it run within the time budget? |
+| **Cost** | Did it stay within the token budget? |
+
+Each judge gives a 0-1 score. The system blends them into an overall score per case, then averages across all cases.
 
 ---
 
-## Quick start
+## What you get back
+
+A real comparison of two AI models on the same 4 parcels:
+
+```
+sonnet (0.988)  vs  haiku (0.720)
+overall winner: sonnet · Δ = -0.267
+
+Per-axis deltas:
+  numeric        1.000  0.325  -0.675   haiku metric drift outside tolerance
+  provenance     1.000  0.667  -0.333   haiku has an orphan claim
+  hallucination  1.000  0.805  -0.195   haiku cites a fact that doesn't exist
+  cost           0.833  0.600  -0.233
+  latency        1.000  0.880  -0.120
+  format         1.000  1.000   tie
+  reasoning      1.000  1.000   tie
+```
+
+You can read this in 30 seconds:
+
+- The cheaper model (Haiku) is faster but **wildly less accurate** on numbers (0.33).
+- It also **hallucinates citations** sometimes (0.80 instead of 1.00).
+- It still nails format and basic reasoning.
+
+Now you have a defensible answer:
+
+> *"Use Sonnet for live customer parcels. Use Haiku for early triage where we don't need precise numbers yet."*
+
+That's a real product decision, backed by data.
+
+---
+
+## What you actually do with it
+
+You're a Davis engineer. You want to swap the synthesis agent for a cheaper model.
+
+1. **Run the bench against the current production model.** You get a score: 0.988.
+2. **Swap to the cheaper model.** Run the bench again. New score: 0.720.
+3. **Look at the per-axis deltas.** You see numeric accuracy collapsed.
+4. **Decide:** keep the expensive model in production. Maybe use the cheaper one only for the early "is this parcel worth a deeper look" filter.
+5. **Six months later, a new model comes out.** You bench it the same way. If it beats the production model on every axis you care about, you ship it. If not, you don't.
+
+This turns "should we upgrade?" from a guess into a measurement.
+
+---
+
+## Why this matters for Davis
+
+Davis ships AI-generated outputs to paying customers. Every model change, every prompt change, every agent change is a risk.
+
+This system makes that risk **measurable**.
+
+- **Every release:** run the bench. See the scores. Compare to last week. Catch regressions before customers do.
+- **Cheaper model?** Bench it. See where it falls short. Decide if those tradeoffs are acceptable for your use case.
+- **New competitor model claims to be better?** Run it through your bench. See for yourself.
+
+---
+
+## Try it yourself
 
 ```bash
+unzip feasibility_bench_eval.zip
+cd feasibility_bench_eval
 pip install -e .
 
-# Run eval for model A across all 4 test cases
-python -m feasibility_bench.cli eval data/briefs/model_a/ data/test_cases/
+# Score one model across all 4 cases
+python examples/run_eval.py
 
-# A/B compare two models
-python -m feasibility_bench.cli compare \
-    data/briefs/model_a/ data/briefs/model_b/ data/test_cases/
+# Compare two models head-to-head
+python examples/compare_models.py
 
-# Pretty heatmap
+# Visual heatmap of both models side-by-side
 python examples/show_heatmap.py
-
-# API
-uvicorn feasibility_bench.api.main:app
 ```
 
----
-
-## Design notes
-
-### No LLM-as-judge dependency by default
-
-The reasoning judge defaults to **rule-based** checks (does each paragraph
-mention the parcel? does the IRR appear in a numeric form? do all sections have
-content?). This makes the eval reproducible, fast, and free. A real LLM-as-judge
-backend can be plugged in via the `Judge` Protocol if you want it.
-
-### Asyncio over judge execution
-
-All 7 judges for a given (test_case, brief) pair run concurrently via
-`asyncio.gather`. With even a single core this brings a 4-judge eval below
-50ms. With real network-bound judges (e.g. live LLM calls), the speedup is
-linear in judge count.
-
-### Stable across runs
-
-The judges are pure functions of (test_case, brief). Same inputs always produce
-the same scores. This is essential for A/B compare, regression tracking, and CI.
-
-### Weighted aggregation
-
-Per-axis scores are aggregated into an overall score using config-driven
-weights. The default profile is documented above, but you can pass any
-`{axis: weight}` map at runtime.
-
----
-
-## Running tests
+Or use the CLI:
 
 ```bash
-pytest
+feasibility-bench compare data/briefs/model_a data/briefs/model_b data/test_cases
 ```
 
-24 tests, ~0.5s. Covers each judge in isolation, runner end-to-end, A/B
-comparison, and storage round-trip.
+Each run takes about a second. The full A/B compare on 8 briefs runs in under 2 seconds.
 
 ---
 
-## License
+## What's inside
 
-MIT
+- **7 axis judges** — provenance, numeric, reasoning, format, hallucination, latency, cost
+- **Parallel execution** — all 7 judges run at once, not sequentially
+- **No LLM dependency by default** — judges are rule-based and reproducible (you can plug in LLM-as-judge if you want)
+- **A/B comparison** — head-to-head with per-axis winners
+- **Persistent storage** — every run saved, so you can track score trends over time
+- **CLI + REST API + colored terminal heatmap**
+- **28 automated tests**
+
+Reads briefs produced by **PLU-FeasibilityAgent** directly. Pairs naturally with **ProvenanceTrail-Reviewer** for the full pipeline → review → eval lifecycle.
